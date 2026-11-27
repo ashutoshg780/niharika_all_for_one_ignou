@@ -1,0 +1,11 @@
+<!doctype html><body><pre id=o></pre><script>
+const ids=["50-tk-list.html","51-tk-new-1.html","52-tk-new-2.html","53-tk-new-3.html","54-tk-detail.html","55-tk-assign.html","56-tk-update.html","57-tk-parts.html","58-tk-complete.html","59-tk-bill.html","60-tk-archive.html","61-tk-remind.html","62-tk-mail.html","63-cu-list.html","64-cu-detail.html","65-warranty.html","66-st-overview.html","67-st-part.html","68-st-order.html","69-st-receive.html","70-reports.html","71-statistics.html","72-archives.html","73-attendance.html","74-payouts.html"];const out={};
+(async()=>{for(const f of ids){const fr=document.createElement('iframe');fr.style.cssText='width:390px;height:844px;border:0';document.body.appendChild(fr);
+await new Promise(r=>{fr.onload=r;fr.src='../../ios/light/'+f});await new Promise(r=>setTimeout(r,300));
+const d=fr.contentDocument,c=d.querySelector('.content'),top=c.querySelector('.top'),a=c.querySelector('.actions');
+const kids=[...c.children].filter(e=>e!==a&&getComputedStyle(e).position!=='absolute');
+const bt=top.nextElementSibling.getBoundingClientRect().top, bb=kids[kids.length-1].getBoundingClientRect().bottom;
+const limit=a?a.getBoundingClientRect().top:(844-36);
+out[f.replace('.html','')]={hb:Math.round(bb-bt),free:Math.round(limit-bb),n:c.querySelectorAll('.row,.choice').length};}
+document.getElementById('o').textContent='RES'+JSON.stringify(out)+'END';})();
+</script></body>

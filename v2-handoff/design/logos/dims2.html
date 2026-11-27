@@ -1,0 +1,4 @@
+<body><script>
+const out=[];let n=0;const names=['23.webp','24.webp','25.webp','26.webp','27.webp'];
+names.forEach(f=>{const i=new Image();i.onload=()=>{out.push(f+':'+i.naturalWidth+'x'+i.naturalHeight);if(++n==names.length)document.body.innerText='DIMS '+out.join(' ')};i.src='file:///C:/Users/ashut/AppData/Local/Temp/claude/3904edbbb7a75917/2762db96-e51d-4bd5-903c-1f520c7c736a/images/'+f;});
+</script></body>

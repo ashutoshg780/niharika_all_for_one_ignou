@@ -1,0 +1,14 @@
+<!doctype html><body><pre id=o></pre><script>
+const ids=["50-tk-list.html","51-tk-new-1.html","52-tk-new-2.html","53-tk-new-3.html","54-tk-detail.html","55-tk-assign.html","56-tk-update.html","57-tk-parts.html","58-tk-complete.html","59-tk-bill.html","60-tk-archive.html","61-tk-remind.html","62-tk-mail.html","63-cu-list.html","64-cu-detail.html","65-warranty.html","66-st-overview.html","67-st-part.html","68-st-order.html","69-st-receive.html","70-reports.html","71-statistics.html","72-archives.html","73-attendance.html","74-payouts.html"];const mob=true;const out=[];
+(async()=>{for(const f of ids){const fr=document.createElement('iframe');fr.style.cssText='width:'+(mob?390:1280)+'px;height:'+(mob?844:1000)+'px;border:0';document.body.appendChild(fr);
+await new Promise(r=>{fr.onload=r;fr.src='../../ios/light/'+f});await new Promise(r=>setTimeout(r,300));
+const d=fr.contentDocument,issues=[];const H=mob?844:1000,Wd=mob?390:1280;
+if(mob){const c=d.querySelector('.content');if(c.scrollHeight>c.clientHeight+1)issues.push('content overflow '+(c.scrollHeight-c.clientHeight));
+const a=d.querySelector('.actions');
+}
+d.querySelectorAll('.content *, .w2 *').forEach(e=>{const r=e.getBoundingClientRect();if(r.width===0)return;if(r.right>Wd+1&&!e.closest('svg'))issues.push('right '+e.tagName+' '+Math.round(r.right)+' '+(e.textContent||'').slice(0,20));
+ if(e.scrollWidth>e.clientWidth+2&&getComputedStyle(e).display!=='inline'&&e.clientWidth>0&&!['TR','TABLE','SVG'].includes(e.tagName)&&e.tagName!=='svg')issues.push('hscroll '+e.tagName+' '+(e.textContent||'').slice(0,20));
+ if(!mob&&r.bottom>H+1&&getComputedStyle(e).position!=='absolute')issues.push('bottom '+e.tagName+' '+Math.round(r.bottom)+' '+(e.textContent||'').slice(0,20));});
+out.push(f+': '+(issues.length?[...new Set(issues)].slice(0,5).join(' | '):'ok'))}
+document.getElementById('o').textContent=out.join(String.fromCharCode(10));document.title='done'})();
+</script></body>
