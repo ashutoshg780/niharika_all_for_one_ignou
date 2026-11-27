@@ -2,7 +2,7 @@
 // Structure follows the web design the owner approved: status + language row, card forms,
 // a three-phase stepper, document rows, attempt pill and admin note.
 import { approvalMobile } from './approvals.mjs';
-import { ticketsMobile } from './tickets.mjs';
+import { ticketsMobile, withNav } from './tickets.mjs';
 import { icon, head, top, prog, field, fieldList, btn, coMark, coBig, CO } from './lib.mjs';
 
 const wm = (size) => `<div class="wm serif" style="font-size:${size}px">TGB <i>MPM</i></div>`;
@@ -125,5 +125,5 @@ export function mobileScreens(p, theme) {
     `${btn('फिर कोशिश करें', 'Try again')}<div class="center">${link('नेटवर्क सेटिंग / Network settings')}</div>`));
   approvalMobile({ p, add, std, card, heroOf, btn, link, prog, fieldList });
   ticketsMobile({ p, add, std, card, heroOf, btn, link, prog, fieldList });
-  return S;
+  return withNav(S, p);
 }
