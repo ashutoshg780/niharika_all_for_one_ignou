@@ -108,6 +108,57 @@ Cycle 3: 51, 54, 59, 61-62 (Workshop Repair Needed), 73, 58 (to Workshop), 68-70
 
 The last two steps of cycle 3 (commission and test, handover and bill) are drawn as screen 76, 72, 65 and 57. They are still to be confirmed by the owner.
 
+## 6b. Engineer (Workshop): every screen of this role (mobile ids 120-125 plus shared ones)
+
+| Step | Screen | Id |
+|---|---|---|
+| Dashboard | Pending and Completed cards, Jobs List, New Job, Spare Parts Bag, Spare Parts Workshop, Start / End Day | 120 |
+| Own jobs | jobs list: only jobs assigned to this engineer | 121 |
+| Create a job (walk-in) | New job steps 1 to 4 | 66, 52, 53, 67 |
+| Open a job | job status with no Edit, WhatsApp, Call or bill | 122 |
+| Parts | spare parts used and its edit mode | 63, 123 |
+| Update | Workshop update in three steps, with the Needed alert variant and the Pump Handover step | 68, 69, 124, 70, 125 |
+| Save and finish | update saved, Complete | 71, 72 |
+| Stock | stock, price list, order, receive screens | 80 to 89 |
+
+Dashboard 91 is now the Engineer (Field) dashboard (no New Job button). The Start / End Day button opens the separate Attendance app (see 21), so it has no screen of its own. The Completed count on an engineer's dashboard is not reliable in v1, because Complete clears the assigned engineer.
+
+## 6c. Engineer (Field): every screen of this role
+
+| Step | Screen | Id |
+|---|---|---|
+| Dashboard (no New Job, Spare Parts Workshop only) | Pending and Completed cards, Jobs List, Spare Parts Workshop, Start / End Day | 91 |
+| Own jobs | jobs list: only jobs assigned to this engineer | 77 |
+| Open a job | job status with WhatsApp, Call, Spare Parts Used, Update Repair Status, Complete | 59 |
+| Ask for the location | the WhatsApp icon opens WhatsApp with "Please share your location for service. Complaint No: ..." | 130 |
+| Call the customer | the Call icon opens the phone dialer with the Contract no. | 131 |
+| Parts | spare parts used and its edit mode | 63, 123 |
+| Update at the site | Field update in three steps: findings, next steps with Workshop Repair and Expense, nine photos with Site Overview | 60, 61, 62 |
+| Needed ticked | Workshop Repair, Another Engineer or Next-Day Repair set to Needed, manager alerted | 132 |
+| Cycle 3 return visit | install, wiring, commissioning and test | 76 |
+| Save and finish | update saved, Complete | 71, 72 |
+
+A Field engineer cannot create a job and has no Edit, bill or End.
+
+## 6d. Manager: every screen of this role (mobile; the web pages are 30 to 41)
+
+| Step | Screen | Id |
+|---|---|---|
+| Dashboard | New Job card, Completed count, Working / Pending / Completed Jobs, Spare Parts, Send Reminder, Generate Report, Start / End Day | 140 (v2 counts: 90) |
+| All jobs | jobs list: every job | 50 |
+| Create a job | New job steps 1 to 4 | 51 to 54 |
+| Open a job | job status with Edit, WhatsApp, Call, parts, bill, Update Repair Status, End / Reopen | 55, 74 |
+| Message and call | WhatsApp job update, dialer | 141, 131 |
+| Status dialogs | Update Status (Pending or Completed), End or Reopen | 56, 57; result 142 |
+| Edit a job | edit job, move between Field and Workshop, engineer updates and photos | 58, 75, 143 |
+| Alerts | engineer ticked Needed | 73 |
+| Reminder | send reminder (v2, v1 only opens the list) | 144 |
+| Parts | final parts list, edit mode with the refused save | 64, 145 |
+| Bill | detailed bill, Set Discount, edit mode with a mismatch row, finalized PDF | 65, 146, 147, 148 |
+| Stock, reports, analytics | stock screens, Generate Report, dashboards | 80 to 89, 97, 98, 90 to 96 |
+
+A Manager cannot see prices or orders hidden by role in v1: the Stock, Price and Order screens have no role check, so a Manager sees all their buttons.
+
 ## 7. What changed compared with the earlier docs
 
 - `04-workflow-and-permissions.md` said v1 had a Reopened status. It did not: v1 has four statuses and Reopen only opens Edit job. v2 may add Reopened as configuration.

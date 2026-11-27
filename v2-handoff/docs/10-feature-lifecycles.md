@@ -11,7 +11,7 @@ Create account -> Upload documents -> Submit -> [Verify + approve] -> active (lo
 | **Create account and verify (Approve new ID)** | draft -> submitted -> active | three-step onboarding below: account details, document upload, admin/super admin verification; login only works after approval |
 | **Start / End day** | each working day | an engineer starts and ends the day; creates an attendance record for the day; allowed offline, synced later; optional location *(default in 17)* |
 | **Attendance** | derived from Start/End day | per user per day: start, end, hours, absences; Admin/Owner view and correct with audit |
-| **Payouts** | end of a period | per-user amount for a period, calculated from attendance and/or completed tickets *(default in 17)*; Owner approves; internal bookkeeping only (no payment gateway) |
+| **Payouts** | end of a period | per-user amount for a period, calculated from attendance and/or completed tickets *(default in 17)*; **managed only by the Super Admin** (run, approve, record payment); every employee sees only their own payslips; internal bookkeeping only (no payment gateway). Screens and tasks in `22-payroll-screens.md` |
 | **Profile** | any time | own details, language, password change |
 
 ### Onboarding flow: create account, upload documents, verification

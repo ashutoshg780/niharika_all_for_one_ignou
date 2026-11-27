@@ -33,7 +33,7 @@ Create account, upload documents, then verification by Admin/Owner of the compan
 | Company code and multiple companies | Short code chosen by TGB at provisioning; one identity can belong to several companies (`memberships` in 05) |
 | Job types | Template ships with Field and Workshop; companies can add types via config (04) |
 | WhatsApp | `wa.me` links as in v1; Business API only if a company asks |
-| Payouts | Internal bookkeeping per period, basis configurable per company (attendance, tickets or fixed); no payment gateway |
+| Payouts | Internal bookkeeping per period, basis configurable per company (attendance, tickets, fixed or mixed); no payment gateway; **managed only by the Super Admin**, employees read their own payslips |
 | Attendance | Simple start/end day, optional location; face recognition not planned |
 | Reports and statistics | Types listed in 10; export PDF/XLSX/CSV |
 | Archives | Ended tickets move to archive after a per-company retention setting (default 90 days); read-only, Admin can reopen |

@@ -16,6 +16,11 @@ Start with `00`, `01`, `02`. Then read the file for the area you are working on.
 | [09-user-needs.md](09-user-needs.md) | users, languages, input and robustness constraints (no visual design) |
 | [18-job-cycle-screens.md](18-job-cycle-screens.md) | **the real job form, the three service cycles, role buttons, and the list of job screens drawn** |
 | [19-stock-cycle-screens.md](19-stock-cycle-screens.md) | the real stock cycle (price, order, receive, stock, used on a job) and the stock screens drawn |
+| [20-analytics-screens.md](20-analytics-screens.md) | dashboards, statistics and reports: screens, every metric, its source and whether v1 can give it |
+| [21-attendance-admin-screens.md](21-attendance-admin-screens.md) | the Attendance project's manager and admin side (dashboard, employees, calendar, reports, logins, push) placed in our Admin and Super Admin |
+| [22-payroll-screens.md](22-payroll-screens.md) | payroll: every task, the Super Admin-only rule, the screens drawn, how pay is calculated |
+| [23-admin-superadmin-screens.md](23-admin-superadmin-screens.md) | Admin and Super Admin: every screen, what each role owns, what v1 had |
+| [24-bottom-navigation.md](24-bottom-navigation.md) | the mobile bottom bar: tabs per role, what each tab is and the screens it leads to |
 | [10-feature-lifecycles.md](10-feature-lifecycles.md) | user, ticket and stock lifecycles with every feature placed in them; billing and letterhead |
 | [12-customer-portal.md](12-customer-portal.md) | separate customer-facing project: data contract |
 | [13-infrastructure-and-deployment.md](13-infrastructure-and-deployment.md) | servers, Docker, tunnel, backups, CI/CD |

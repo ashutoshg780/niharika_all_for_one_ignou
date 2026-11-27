@@ -20,7 +20,8 @@ String keys, checked on the server on every request and mirrored in config for U
 | `users.verify` | view and review onboarding documents (Admin, Owner; TGB super admin through the console) |
 | `users.approve` | approve, reject or request changes on a submitted account |
 | `users.manage` | user admin, reset passwords, disable users |
-| `customers.view`, `reports.view`, `reports.generate`, `payouts.manage`, `attendance.manage` | others |
+| `customers.view`, `reports.view`, `reports.generate`, `attendance.manage` | others |
+| `payouts.manage` | all payroll tasks. **Held only by Super Admin**; no other role template may be given it (see `22-payroll-screens.md`). Every employee may read their own payslips (`payslips.view.own`) |
 | `config.edit` | change workflow/layout/terminology |
 
 ## Default template: "Service Business" (reproduces v1 approved behaviour)
@@ -28,7 +29,7 @@ String keys, checked on the server on every request and mirrored in config for U
 ### Roles
 | Role | Permissions (summary) |
 |---|---|
-| Owner | everything except platform; `users.verify`, `users.approve`, `payouts.manage`, `config.edit` |
+| Owner | everything except platform and payroll; `users.verify`, `users.approve`, `config.edit` (no `payouts.manage`) |
 | Admin | manager set + `users.verify`, `users.approve`, prices, orders, customers, attendance, statistics, archives, warranty, mail |
 | Manager | `jobs.view.all`, `jobs.create`, `jobs.edit`, all transitions, `jobs.contact`, parts for job, billing, reports, reminders |
 | Engineer (Workshop) | `jobs.view.assigned` (type Workshop), `jobs.create`, `jobs.update.add`, `parts.used.record`, transition `complete`, stock view |

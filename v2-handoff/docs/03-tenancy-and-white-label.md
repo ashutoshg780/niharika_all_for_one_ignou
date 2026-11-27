@@ -84,5 +84,6 @@ Module dependency: `billing` needs `spare_parts` and `jobs`; `spare_parts` needs
 Create company, create/edit brand, toggle modules, view health/usage, suspend company, impersonate-with-audit (read-only support mode), run migrations status, manage licences/plans.
 
 ## Roles
-- Platform level: `tgb_superadmin`, `tgb_support`. (Replaces v1 "Super Admin", which in v1 had a broken dashboard.)
+- Platform level: `tgb_superadmin`, `tgb_support` (the TGB master console). These are not the company's Super Admin.
+- Company level: the **Super Admin** is the top account of a company (the v1 role that had a broken dashboard, now with its own dashboard): payroll, logins and push, users and roles, workflow, company and bill template, audit, security. See `23-admin-superadmin-screens.md`.
 - Company level: data-defined roles. Default template roles: Owner, Admin, Manager, Engineer (Field), Engineer (Workshop). Companies can add or rename roles.

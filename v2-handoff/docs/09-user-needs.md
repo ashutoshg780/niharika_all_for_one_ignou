@@ -9,7 +9,7 @@ Deliberately **not** a visual design. How screens look, their layout and navigat
 | Engineer (Workshop) | in the workshop, phone or shared device | same as field plus create jobs, parts bag |
 | Manager | office and mobile | all jobs, create/assign/edit, statuses, parts and bills for a job, reminders, reports |
 | Admin | office, desktop/web mostly | manager set plus prices, orders, customers, attendance, statistics, archives, mail |
-| Owner | mobile and desktop | oversight, approvals, payouts, reports, settings |
+| Owner | mobile and desktop | oversight, approvals, reports, settings |
 | TGB admin / support | desktop | create companies/brands, toggle modules, support |
 
 Devices: Android phones, desktops/laptops (web). iOS later.
