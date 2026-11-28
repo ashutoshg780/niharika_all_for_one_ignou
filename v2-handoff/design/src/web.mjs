@@ -132,8 +132,29 @@ export function webScreens(theme) {
     <div class="wf"><div class="wgrid">${fld({ hi: 'पूरा नाम', en: 'Full name', ph: 'उदा. अमित कुमार', ic: 'user', focus: true })}${fld({ hi: 'मोबाइल नंबर', en: 'Mobile number', ph: '98765 43210', ic: 'phone' })}
       ${fld({ hi: 'ईमेल', en: 'Email', ph: 'name@example.com', ic: 'mail' })}${fld({ hi: 'आपकी भूमिका', en: 'Your role', v: 'फील्ड इंजीनियर', ic: 'id', chev: true })}
       ${fld({ hi: 'पासवर्ड', en: 'Password', ph: '••••••••••', ic: 'lock', pw: true })}${fld({ hi: 'पासवर्ड दोहराएँ', en: 'Confirm password', ph: '••••••••••', ic: 'lock', pw: true })}</div>
-      <div class="rules"><span class="ok">${icon('check', 15)} कम से कम 8 अक्षर / 8 characters</span><span class="mut">${icon('check', 15)} एक बड़ा अक्षर और एक संख्या / One capital letter and one number</span></div></div>
+      <div class="rules"><span class="ok">${icon('check', 15)} कम से कम 10 अक्षर / 10 characters</span><span class="mut">${icon('check', 15)} एक बड़ा अक्षर और एक संख्या / One capital letter and one number</span></div></div>
     ${wbtn('आगे: ईमेल की पुष्टि', 'Next: verify email')}<div class="center" style="margin-top:16px;text-align:center;color:var(--muted);font-size:14px">पहले से खाता है? ${link('लॉग इन / Log in')}</div></div>`);
+
+
+  // error states from the old app's messages: incorrect password, account does not exist, phone already registered, passwords do not match
+  const errw = (hi, en) => `<div style="display:flex;gap:8px;align-items:center;color:var(--err);font-size:14px;font-weight:600">${icon('warn', 18)}<span>${hi}<span style="font-weight:400"> / ${en}</span></span></div>`;
+  const fe = (o) => fld(o).replace('class="field', 'style="border:2px solid var(--err)" class="field');
+  add('24-login-wrong-password', 'Login: incorrect password', S, `<div class="mut" style="font-size:13px;display:flex;align-items:center;gap:8px;color:var(--muted)">${icon('lock', 16)} niharika.tgbagupta.com</div>
+    <div class="wcard">${head('लॉग इन', 'Log in', 'अपनी कंपनी के कार्यक्षेत्र में प्रवेश करें / Sign in to your company workspace')}
+      <div class="wf">${fld({ hi: 'मोबाइल या ईमेल', en: 'Mobile or email', v: '98765 43210', ic: 'user' })}${fe({ hi: 'पासवर्ड', en: 'Password', v: '••••••••', ic: 'lock', pw: true, extra: link('पासवर्ड भूल गए? / Forgot?') })}${errw('पासवर्ड गलत है', 'Incorrect password')}</div>
+      ${wbtn('फिर कोशिश करें', 'Try again')}<div class="or">या / or</div>${wbtn('नया खाता बनाएँ', 'Create account', 'out', false)}</div>`);
+  add('25-login-no-account', 'Login: account does not exist', S, `<div class="mut" style="font-size:13px;display:flex;align-items:center;gap:8px;color:var(--muted)">${icon('lock', 16)} niharika.tgbagupta.com</div>
+    <div class="wcard">${head('लॉग इन', 'Log in', 'अपनी कंपनी के कार्यक्षेत्र में प्रवेश करें / Sign in to your company workspace')}
+      <div class="wf">${fe({ hi: 'मोबाइल या ईमेल', en: 'Mobile or email', v: '91234 56789', ic: 'user' })}${fld({ hi: 'पासवर्ड', en: 'Password', v: '••••••••', ic: 'lock', pw: true })}${errw('यह खाता नहीं मिला', 'Account does not exist')}</div>
+      ${wbtn('नया खाता बनाएँ', 'Create account')}<div class="or">या / or</div>${wbtn('नंबर बदलें', 'Change number', 'out', false)}</div>`);
+  add('26-signup-phone-exists', 'Create account: phone already registered', S, `${steps(1)}<div class="wcard wide">${head('खाता बनाएँ', 'Create account', 'आपकी जानकारी और पासवर्ड / Your details and a password')}
+    <div class="wf"><div class="wgrid">${fld({ hi: 'पूरा नाम', en: 'Full name', v: 'अमित कुमार', ic: 'user' })}${fe({ hi: 'मोबाइल नंबर', en: 'Mobile number', v: '98765 43210', ic: 'phone' })}
+      ${fld({ hi: 'ईमेल', en: 'Email', v: 'amit@example.com', ic: 'mail' })}${fld({ hi: 'आपकी भूमिका', en: 'Your role', v: 'फील्ड इंजीनियर', ic: 'id', chev: true })}</div>${errw('यह नंबर पहले से पंजीकृत है', 'Phone number already registered')}<div>${link('लॉग इन करें / Log in instead')}</div></div>
+    ${wbtn('आगे: ईमेल की पुष्टि', 'Next: verify email')}</div>`);
+  add('27-signup-password-mismatch', 'Create account: passwords do not match', S, `${steps(1)}<div class="wcard wide">${head('खाता बनाएँ', 'Create account', 'आपकी जानकारी और पासवर्ड / Your details and a password')}
+    <div class="wf"><div class="wgrid">${fld({ hi: 'पासवर्ड', en: 'Password', v: '••••••••••••', ic: 'lock', pw: true })}${fe({ hi: 'पासवर्ड दोहराएँ', en: 'Confirm password', v: '••••••••••', ic: 'lock', pw: true })}</div>${errw('पासवर्ड मेल नहीं खाते', 'Passwords do not match')}
+      <div class="rules"><span class="ok">${icon('check', 15)} कम से कम 10 अक्षर / 10 characters</span><span class="ok">${icon('check', 15)} एक बड़ा अक्षर और एक संख्या / One capital letter and one number</span></div></div>
+    ${wbtn('आगे: ईमेल की पुष्टि', 'Next: verify email')}</div>`);
 
   add('03-signup-email-code', 'Verify email', S, `${steps(1)}<div class="wcard">${back()}${head('ईमेल पर कोड भेजा गया', 'Check your email', '6 अंकों का कोड ra***@gmail.com पर भेजा गया / 6-digit code sent to ra***@gmail.com')}
     <div class="wf"><div class="codes2"><div class="focus">4</div><div>2</div><div></div><div></div><div></div><div></div></div><div class="chk"><span>कोड नहीं मिला? / No code?</span><span>फिर भेजें 00:30 / Resend in 00:30</span></div></div>${wbtn('जाँचें', 'Verify')}</div>`);

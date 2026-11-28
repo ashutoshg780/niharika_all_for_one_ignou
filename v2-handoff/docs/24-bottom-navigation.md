@@ -8,9 +8,10 @@ One bar style on every top-level mobile screen. Slots 2, 3 and 4 can be changed 
 | Engineer (Workshop) | Home, Jobs, Parts, Attendance, Profile | same as Field, plus New job inside Jobs |
 | Manager | Home, Jobs, Stock, Reports, Profile | all jobs, stock, reports; Profile holds alerts, send reminder, leave requests, attendance, my payslips |
 | Admin | Home, Jobs, Stock, Reports, Profile | everything the Manager has; Profile also holds customers, archives, warranty, write mail, approve new IDs, navigation settings |
+| Owner | Home, Jobs, Stock, Reports, Profile | everything the Admin has, plus approvals and roles and config; no payroll, logins or push. Home is the Owner dashboard (230); Profile holds approve new IDs, customers, write mail, leave requests, attendance, navigation settings (231) |
 | Super Admin | Home, Jobs, Manage, Approvals, Profile | everything the Admin has; Manage holds payroll, users and roles, customers, stock, audit; Profile holds logins, push, reports, navigation settings, security |
 
-Access ladder: Engineer (Field) = Engineer (Workshop) < Manager < Admin (includes everything the Manager has) < Super Admin (includes everything the Admin has). Payroll stays Super Admin only.
+Access ladder: Engineer (Field) = Engineer (Workshop) < Manager < Admin (includes everything the Manager has) < Owner (includes everything the Admin has) < Super Admin (includes everything the Owner has). Owner stays a role: oversight and approvals, but never payroll. Payroll stays Super Admin only.
 
 Configurable bar: a slot only offers tabs that role may open; removed tabs stay reachable from Profile; Reset to default; every change goes to the audit log. Admin sets the bars of Field, Workshop, Manager and Admin; Super Admin sets every role.
 
