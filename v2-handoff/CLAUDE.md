@@ -2,7 +2,7 @@
 
 Project: **TGB Multi-Platform Management (TGB MPM)**, first tenant/brand **Niharika All For One 2.0**. Multi-company, white-label business management platform owned by TGB. Staff-only apps; end customers use a separate portal project.
 
-**Status:** pre-code. Everything is specified in `docs/`; nothing is implemented yet. Read `docs/README.md`, then `00`, `01`, `02` before writing code.
+**Status:** pre-code. Everything is specified in `docs/`; nothing is implemented yet. Read `docs/README.md`, then `00`, `01`, `02` before writing code. Screen designs: `design/README.md`.
 
 ## Settled decisions (do not re-debate; see docs/01-decisions.md)
 - Native UI per platform, shared KMP **data layer** only: Android = Jetpack Compose (first), Web admin = React UI over the shared Kotlin logic compiled to JS, in the `webApp` Gradle module (second, online-only), iOS = SwiftUI (third), desktop optional/later. No Compose Multiplatform UI.
@@ -16,7 +16,7 @@ Project: **TGB Multi-Platform Management (TGB MPM)**, first tenant/brand **Nihar
 - Customer portal (React Native) is a separate repo/service reading **read-only views**.
 
 ## Hard rules
-1. **UI/UX and visual design are not specified and are the owner's call.** Do not invent screen layouts, wireframes, colours or navigation; ask. Implement behaviour, data and logic; keep UI minimal and replaceable until the owner supplies design.
+1. **UI/UX and visual design are the owner's call.** The approved screens are in `design/` (Android, iOS, web, light and dark; generator in `design/src`) and described in `docs/11`, `18` to `24`. Follow them: ivory, ink and brass style, floating bottom bar, Hindi first with English. Do not invent layouts, colours or navigation that are not drawn; ask. Keep UI replaceable.
 2. Tenant id comes from the JWT only, never from request parameters. Every endpoint is permission-checked on the server. Add/maintain cross-tenant leak tests.
 3. No plaintext passwords or secrets anywhere (code, logs, git, docs). Argon2id for passwords.
 4. API-first: change `api-contract/openapi.yaml`, regenerate clients, then implement.

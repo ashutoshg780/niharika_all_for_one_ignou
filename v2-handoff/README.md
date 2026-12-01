@@ -2,7 +2,7 @@
 
 Multi-company, white-label business management platform owned by TGB. First tenant and brand: **Niharika All For One 2.0** (Niharika Enterprises). Covers service tickets (jobs), spare-parts stock and orders, billing, and the user/role lifecycle, with Hindi and English support and offline mobile use.
 
-**Status:** pre-code. The design is complete in [`docs/`](docs/README.md); implementation starts at Phase 0 in [`docs/14-roadmap.md`](docs/14-roadmap.md).
+**Status:** pre-code. The specification is complete in [`docs/`](docs/README.md) and the screen designs are in [`design/`](design/README.md); implementation starts at Phase 0 in [`docs/14-roadmap.md`](docs/14-roadmap.md).
 
 ## Stack (decided)
 | Layer | Choice |
@@ -22,6 +22,7 @@ Multi-company, white-label business management platform owned by TGB. First tena
 
 ## Repository layout (planned)
 ```
+design/        screen designs (HTML source, PNG renders, Figma chunks)
 server/        Ktor API
 shared/        KMP data layer
 androidApp/    Android app
@@ -33,6 +34,6 @@ docs/          Documentation
 ```
 
 ## Notes
-- UI/UX design is not specified in the docs; it is decided by the implementer.
+- Screen designs (Android, iOS, web, light and dark) are in [`design/`](design/README.md) and described in docs 11 and 18-24. They are the owner-approved reference for the builds; anything not drawn is asked before it is designed.
 - No secrets, keys or `.env` files in git.
 - Private repository, all rights reserved.
