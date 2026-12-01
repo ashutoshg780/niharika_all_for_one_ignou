@@ -16,3 +16,5 @@ Access ladder: Engineer (Field) = Engineer (Workshop) < Manager < Admin (include
 Configurable bar: a slot only offers tabs that role may open; removed tabs stay reachable from Profile; Reset to default; every change goes to the audit log. Admin sets the bars of Field, Workshop, Manager and Admin; Super Admin sets every role.
 
 Attendance tab: history with in and out times, apply for leave, my leave requests. Leave requests go to the Manager, Admin or Super Admin (screen 199). The Attendance app has no leave feature, so leave is new.
+
+See also: capture and notifications (18, parts 6e and 6f), profile, Owner, Super Admin configuration and the platform console (23, parts 3a to 3d).

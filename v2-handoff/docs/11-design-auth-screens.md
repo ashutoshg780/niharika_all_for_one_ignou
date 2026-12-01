@@ -81,8 +81,13 @@ Same design system as Android (Stitch asset `assets/922c41e6b7b6407082c05399eeff
 
 Stitch calls often time out; some screens then appear minutes later, others never do. Check the project in the Stitch UI before regenerating, to avoid duplicates.
 
+## Error states (mobile 45-48, web 24-27)
+
+From the v1 messages: incorrect password (45, web 24), account does not exist (46, web 25), phone number already registered (47, web 26), passwords do not match (48, web 27). The wrong field gets a red border and one line of text in Hindi and English. The password rule on sign-up is at least 10 characters, one capital letter and one number.
+
+
 ## Known gaps
 - Web set is incomplete (6 screens above); iOS has the 4 phone re-layouts listed above.
 - Stitch sometimes inserts broken placeholder images; prompts must say "no img tags, CSS logo and Material icons only".
-- No Figma file yet.
+- The screens are in the Figma file (Cover page); the HTML generator is in `design/src` and the PNG renders in `design/stitch-approvals/tickets`. Stitch holds no screens.
 - Stitch has no screen-delete tool; remove duplicates in the Stitch UI.

@@ -33,6 +33,23 @@ Super Admin, web: 90 company dashboard, 91 users and roles, 92 roles and permiss
 
 Already drawn elsewhere for these roles: the attendance pages and Logins and Push (21), payroll (22), approvals (the admin and Super Admin queues), jobs, stock, analytics and reports.
 
+### 3a. Owner (mobile 230-231, web 100)
+
+Owner sits between Admin and Super Admin. Dashboard (230, web 100) shows the company at a glance with the Admin buttons plus approvals and roles. Profile (231) holds approve new IDs, customers, write mail, leave requests, attendance and navigation settings. No payroll, logins or push. This role is an assumption by the design team and is not yet confirmed by the owner.
+
+### 3b. Profile and settings, all roles (mobile 220-228, web 113-118)
+
+My details (220), edit details (221), language and theme (222: Hindi or English; follow phone, light or dark), change password (223-224, same 10-character rule as sign-up), notification switches (225), my devices with Revoke (226), about with privacy policy and terms (227), logout confirmation (228). Web: settings pages 113-117 and logout 118. Role and company are shown but cannot be edited by the user.
+
+### 3c. Super Admin configuration (mobile 260-267, web 90-96 and 140-144)
+
+Roles list (260) and role edit with the permission checklist (261), workflow statuses (262) and transitions (263), company profile (264), sign-in rules (265), add user (266), change role (267). Web has the same plus user add and role change forms (140-141), leave apply and requests (142-143) and navigation settings (144). Navigation settings let Admin and Super Admin choose bar slots 2 to 4 (see 24).
+
+### 3d. TGB platform console (web only, 150-162)
+
+For the TGB team (`tgb_superadmin`), not for company staff. Dashboard (150), companies list (151), create-company wizard in four steps (152-155), and per company: overview (156), branding (157), domain (158), app settings (159), accounts (160), modules (161); platform audit log (162). This is separate from the company Super Admin.
+
+
 ## 4. Rules to keep
 
 - Customer list reuses a customer instead of creating a new one per job (v1 fault); customer email is a new field.

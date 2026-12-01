@@ -159,6 +159,26 @@ A Field engineer cannot create a job and has no Edit, bill or End.
 
 A Manager cannot see prices or orders hidden by role in v1: the Stock, Price and Order screens have no role check, so a Manager sees all their buttons.
 
+## 6e. Capture: photo, nameplate scan, voice (mobile ids 200-210, web 110-112)
+
+- Photo: the Android or iOS system camera opens (permission screen 200, live camera 201). One card per photo slot (pump initial, pump close-up, meter reading, bill copy, extra equipment, other); thumbnails show in the card (202). JPEG at quality 90. Photos upload when Create job is pressed, one by one with progress, a failed photo can be retried alone (203). Retaking replaces the old photo.
+- Nameplate scan (OCR, 204-205): the camera reads the nameplate on the device with ML Kit. The whole recognised text fills Make and SL No as in v1; the user taps the right line to use it and can edit the field. No image is sent for OCR.
+- Voice (206-208): the phone speech input types the issue into the description (language follows the phone setting); the same recording is also saved as a voice note (MediaRecorder, AAC) that the engineer can play on the job.
+- Missing fields (209): the Create job button shows a message that names every empty required field, as v1 does with a toast.
+- Permission denied (210): a plain screen explains why the camera or microphone is needed and opens Settings. Typing and gallery-free manual entry still work.
+- Web (110-112): photo upload from files, OCR upload of a nameplate photo, and voice note upload; there is no live camera on web.
+
+## 6f. Notifications (mobile 240-244, web 119-121)
+
+- Push on the lock screen (240), in-app banner (242), inbox (241) with unread dots, admin inbox with approvals and alerts (243), empty inbox (244). Web has a bell with a dropdown (119), a notifications page (120) and an empty state (121).
+- Events: a job is assigned to me, my job is edited or moved, a reminder from my manager, leave approved or rejected, a new ID waiting for approval (Admin and above).
+- Each event type can be switched off in Profile, Notifications (225, web 116). Tapping a notification opens the job or request.
+
+## 6g. States every list needs (mobile 250-257, web 130-134)
+
+Empty jobs (250), no search results (251), loading skeleton (252), error with Retry (253), offline banner with the saved-on-phone note (254), sync queue showing waiting changes (255), session expired with Sign in again (256), empty customers (257). Web: empty, loading, error, connection lost, no results. These apply to every list in the app, not only jobs.
+
+
 ## 7. What changed compared with the earlier docs
 
 - `04-workflow-and-permissions.md` said v1 had a Reopened status. It did not: v1 has four statuses and Reopen only opens Edit job. v2 may add Reopened as configuration.
